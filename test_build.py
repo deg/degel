@@ -198,6 +198,16 @@ def main():
         {"src/index.src.html": "{{ARTICLE_NAV}}\n"},
         "not an article",
     )
+    # A FORWARDS stand-in written over a real page would replace the page
+    # with a redirect, silently (website-efe.18).
+    expect_failure(
+        "a page at a FORWARDS URL is refused, not overwritten by the stand-in",
+        {
+            "src/index.src.html": "<p>home</p>\n",
+            "src/about.src.html": "<p>a real about page</p>\n",
+        },
+        "is also a built page",
+    )
     expect_failure(
         "a {{var}} with no META value is refused",
         {"src/writing/x/index.src.html": MINIMAL_META + "<p>{{nosuch}}</p>\n"},

@@ -552,6 +552,50 @@ def main():
         ),
     )
 
+    # --- the FORWARDS stand-ins for the pre-2026 site's URLs (efe.18) ---
+    # The quiet failure: the home page's section is renamed, and the old URL
+    # keeps "working" while it forwards to a fragment that is not there. No
+    # other check looks at fragments, so this is the forward check alone.
+    mutate(
+        "a home-page section renamed under a stand-in's target is caught",
+        "src/index.src.html",
+        lambda s: s.replace('id="about"', 'id="about-me"'),
+    )
+    # ...and an attribute that merely ENDS in id= is not the section. A
+    # word-boundary match took data-id="about" for id="about".
+    mutate(
+        "a data-id carrying the old section name does not fake the section",
+        "src/index.src.html",
+        lambda s: s.replace('id="about"', 'id="about-me" data-id="about"'),
+    )
+    mutate(
+        "a FORWARDS target naming a section that does not exist is caught",
+        "build.py",
+        lambda s: s.replace('"about.html": "/#about"', '"about.html": "/#nowhere"'),
+    )
+    mutate(
+        "a FORWARDS target naming a page that is not built is caught",
+        "build.py",
+        lambda s: s.replace('"feedback.html": "/"', '"feedback.html": "/nowhere/"'),
+    )
+    # The built files are the generator's output, so these edit them directly
+    # and do not rebuild: a rebuild would put the right content back.
+    mutate_no_rebuild(
+        "a stand-in forwarding somewhere other than its FORWARDS target is caught",
+        "about.html",
+        lambda s: s.replace("url=/#about", "url=/#services"),
+    )
+    mutate_no_rebuild(
+        "a stand-in dropped from the manifest, so the deploy deletes it, is caught",
+        ".build-outputs",
+        lambda s: s.replace("about.html\n", ""),
+    )
+    mutate_no_rebuild(
+        "robots.txt blocking a stand-in, so Google never sees it move, is caught",
+        "robots.txt",
+        lambda s: s + "Disallow: /about.html\n",
+    )
+
     print(
         f"\n{'ALL TESTS PASS' if not failures else str(len(failures)) + ' FAILURE(S)'}"
     )

@@ -31,6 +31,11 @@ Adding one is: create the directory, write the file. The /writing/ list, the
 home-page teaser, previous/next, the JSON-LD and sitemap.xml all follow from
 the same walk, so none of them can drift from what actually deploys.
 
+Besides the pages, build.py writes one stand-in per FORWARDS entry: a tiny
+page at a URL the pre-2026 site used, which sends the visitor to where that
+content lives now. Stand-ins are deployed but are not pages: they carry no
+nav or partials and never appear in sitemap.xml.
+
 The list of generated paths is written to .build-outputs for `make deploy`.
 Run from the repo root:  python3 build.py
 """
@@ -60,6 +65,24 @@ MONTHS = (
 # JSON-LD alike, so they must be plain UTF-8 with no markup-significant
 # characters. Write the real character (— " ') rather than an entity.
 FORBIDDEN = '<>&"'
+
+# URLs of the pre-2026 site that Google still listed in 2026-12, each mapped
+# to where its content lives now (website-efe.18). All of them 404'd: the old
+# pages moved to /history/pre-2026/, which robots.txt keeps out of search, and
+# about.html alone was Google's second most-shown degel.com URL.
+#
+# GitHub Pages cannot send a server redirect, so each gets a stand-in page with
+# an immediate meta refresh, which Google treats as a permanent redirect. Its
+# canonical omits the fragment, because Google ignores fragments there anyway.
+# check.py imports this table, so a target section that is renamed or removed
+# from the home page fails the check rather than forwarding to nowhere.
+FORWARDS = {
+    "about.html": "/#about",
+    "services.html": "/#services",
+    "contact.html": "/#contact",
+    "client.html": "/#work",
+    "feedback.html": "/",
+}
 
 
 def parse_meta(text, page):
@@ -301,6 +324,36 @@ def prune_stale(outputs):
     return stale
 
 
+def forward_html(target):
+    """The stand-in page for one old URL. Plain, with a visible link for a
+    browser that does not follow the refresh."""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved: Degel Software</title>
+<meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="https://degel.com{target.split("#")[0]}">
+</head>
+<body>
+<p>This page has moved to <a href="{target}">degel.com{target}</a>.</p>
+</body>
+</html>
+"""
+
+
+def write_forwards():
+    """Write every FORWARDS stand-in and return their paths. main() has
+    already refused a stand-in that would land on a real page."""
+    written = []
+    for old, target in FORWARDS.items():
+        rel = pathlib.Path(old)
+        (root / rel).write_text(forward_html(target))
+        written.append(rel)
+        print(f"wrote {rel}: forwards to {target}")
+    return written
+
+
 def write_sitemap(pages, arts):
     """Generated from the same walk that emits the pages, so it cannot drift."""
     dates = {a["url"]: a["date"] for a in arts}
@@ -338,6 +391,13 @@ def main():
     sources = page_sources()
     if not sources:
         sys.exit("no pages found under src/")
+
+    # A stand-in written over a real page would silently replace the page.
+    # Refused here, before anything is written, so a failed build leaves the
+    # previous pages and sitemap untouched.
+    clash = sorted(set(FORWARDS) & {str(p) for p in expected_outputs()})
+    if clash:
+        sys.exit(f"FORWARDS: {', '.join(clash)} is also a built page; remove one")
 
     # Pass 1: read every source and pull its metadata.
     pages = []
@@ -408,12 +468,17 @@ def main():
         outputs.append(dest.relative_to(root))
         print(f"wrote {dest.relative_to(root)}: {len(t)} chars")
 
+    n_pages = len(outputs)
+    # The sitemap is written from the pages alone, before the stand-ins are
+    # added: a stand-in in the sitemap would invite Google back to the old URL.
     n = write_sitemap(outputs, articles)
+    outputs.extend(write_forwards())
     outputs.append(pathlib.Path("sitemap.xml"))
     removed = prune_stale(outputs)
     (root / ".build-outputs").write_text("".join(f"{p}\n" for p in outputs))
     print(
-        f"{len(outputs) - 1} page(s), {len(articles)} article(s); "
+        f"{n_pages} page(s), {len(articles)} article(s), "
+        f"{len(FORWARDS)} forward(s); "
         f"sitemap.xml: {n} URLs; manifest -> .build-outputs"
         + (f"; removed {len(removed)} retired output(s)" if removed else "")
     )

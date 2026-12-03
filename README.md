@@ -22,6 +22,7 @@ no webfonts, no external requests.
 | `assets/` | logo/image sources for the build, including `degel-emblem.svg`, the favicon. Inlined as data URIs, so nothing here deploys — except `david.jpg`, which also deploys as a real file because the JSON-LD `Person.image` needs a URL |
 | `og.png`, `robots.txt`, `CNAME`, `resume.pdf`, `favicon.ico`, `apple-touch-icon.png`, `assets/david.jpg` | deployable artifacts, copied by the deploy recipe rather than built |
 | `sitemap.xml` | **generated** by `build.py` from the same walk that emits the pages — never hand-edit |
+| `about.html`, `services.html`, `contact.html`, `client.html`, `feedback.html` | **generated** stand-ins at URLs the pre-2026 site used, each forwarding to the matching home-page section. The list is `FORWARDS` in `build.py`; they deploy but never appear in the sitemap |
 | `docs/` | design rationale too long to sit in `DECISIONS.md` — currently `archive-indexing.md`, why the museum is kept out of search the way it is. Not deployed |
 | `history/pre-2026/` | the retired pre-2026 site, exactly as archived on the live domain (noindexed) |
 | `DECISIONS.md` | symlink into the PRIVATE `../website-internal-assets` repo (this repo is public — client-sensitive notes never live here) |
