@@ -1,0 +1,125 @@
+{{META
+title: The Socratic Rubber Duck
+date: 2026-12-22
+blurb: When a coding agent’s proposal feels wrong but I can’t say why, I don’t object: I ask it to explain. In explaining, it often finds the flaw itself. Rubber-duck debugging, with Socrates asking the questions.
+standfirst: When the agent’s plan felt wrong and I couldn’t say why, I didn’t object. I asked it to explain.
+}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{INCLUDE:_meta.html}}
+<title>{{title}} &mdash; David Goldfarb</title>
+<meta name="description" content="{{blurb}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{blurb}}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://degel.com{{url}}">
+<link rel="canonical" href="https://degel.com{{url}}">
+{{INCLUDE:_style.html}}
+{{INCLUDE:_style-article.html}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{title}}",
+  "description": "{{blurb}}",
+  "datePublished": "{{date}}",
+  "author": {"@type": "Person", "name": "David Goldfarb", "url": "https://degel.com/"},
+  "publisher": {"@type": "Organization", "name": "Degel Software Ltd.", "url": "https://degel.com/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://degel.com{{url}}"},
+  "isPartOf": {"@type": "Blog", "name": "Essays", "@id": "https://degel.com/writing/"}
+}
+</script>
+</head>
+<body>
+
+{{INCLUDE:_nav.html}}
+
+<main id="content">
+
+<section>
+  <div class="wrap">
+    <header class="article-head">
+{{ARTICLE_BACK}}
+      <h1>{{title}}</h1>
+      <p class="standfirst">{{standfirst}}</p>
+      <div class="article-meta eyebrow">
+        <time datetime="{{date}}">{{human_date}}</time>
+        <span>David Goldfarb</span>
+      </div>
+    </header>
+
+    <div class="article">
+      <p>Claude and I were working on code for one of my startup clients: a service that writes industry news reports tailored to each reader. The reports come in versions for different kinds of reader — a marketing lead, a CTO, a sales team — and each includes ideas the reader can expand into collateral — for a marketer, LinkedIn posts or checklists. Every type of reader has a list of idea types.</p>
+      <p>We were building a new layout for the reports, with a section that lists Opportunities and Risks to evaluate. We added four new risk types to marketing’s list. We needed to deploy this code before we were ready to expose it to some current customers, who would continue to receive our old report layout for the next few weeks.</p>
+      <p>We didn’t want the new story types leaking into the old reports. So Claude added a temporary filter: an idea built on any of the new risk types would appear only in the new layout.</p>
+      <p>Claude paused to ask me a question. Its message spoke of “risk ideas under another type’s name”, warned that Marketing and Sales “hide only their own risk types”, and offered three options, the first labeled “Fix the hiding now, the placement later”.</p>
+      <p>The words were cryptic — Claude clearly had an internal vocabulary that it had not fully shared with me, and it seemed to be hitting problems that I had not expected. This didn’t feel right to me. I wasn’t comfortable with what seemed like a strange retrofit being patched into the code, but I wasn’t familiar enough with the details to formulate a firm objection.</p>
+      <p>So, I pressed for more info, starting with a request to define terms:</p>
+      <blockquote>
+      <p>Whoa, back up. Explain the full history here. What does it mean to hide? Why are we hiding what? etc.</p>
+      </blockquote>
+      <p>Claude explained that the AI that writes the reports could generate an idea using a type from another reader’s list — e.g., a CEO’s “Strategic Risk”. The new “don’t show risks” filter looked only for the four new marketing risk types, so it would let such ideas sneak into pages in the old layout. Claude recommended widening the filter to catch every risk type from every reader’s list.</p>
+      <p>I wasn’t satisfied. This approach felt like something had gone wrong upstream. Why were irrelevant ideas leaking into the pipeline in the first place? I pushed again, asking for more details.</p>
+      <p>Claude walked through the whole story in eight numbered steps. Most looked fine to me, but the sixth step, which Claude called “the gap”, mentioned that the AI picks each idea’s type from “one shared list covering every reader type”. This certainly seemed wrong to me. Each kind of reader has its own list of types, so how does a CEO’s type turn up in a marketing report?</p>
+      <p>But we were starting to get somewhere. I still had the same intuition that Claude had gone wrong, but now it was limited to just one of eight steps; presumably a smaller and easier surface to debug with the agent.</p>
+      <p>I asked again:</p>
+      <blockquote>
+      <p>Explain steps 6 ("the gap") better. I don’t see how or why this crossover bleeding occurs between the lists.</p>
+      </blockquote>
+      <p>Claude opened its answer with “The cause is in two places, which disagree” and went on to explain that the instructions sent to the AI list only marketing’s types, but the form the AI fills in accepts any type from one list shared by every kind of reader. The full story went on for a few more lines, and showed me that the underlying code was clearly too complex, with a strong smell of spaghetti code.</p>
+      <p>Before I could respond, Claude had its “aha moment”:</p>
+      <blockquote>
+      <p>That suggests a better fix than the one I proposed. Rather than widening the filter, give each reader type its own answer form, listing only its own types.</p>
+      </blockquote>
+      <p>This was, of course, the obvious fix, but not one that I could have offered up front without first doing a deep dive into the code to be certain that there were not good reasons behind the earlier, seemingly terrible, decision. I had no interest in doing this kind of code spelunking. By asking Claude questions, I got it to see the problem. It was then able to propose a clean way to fix it, keeping the high-level architectural decisions that I could see and also maintaining fidelity with the detailed flow of the existing code.</p>
+      <h2>How does this generalize?</h2>
+      <p>When a proposal from the agent feels wrong and I can’t say why, I don’t object. I ask the agent to explain it — the history, the step, the consequences. Often the agent is correct: I am unfamiliar with some detail of the code that forces the decision. Other times, like above, the agent was simply wrong or missed an obvious path. In most of these cases, asking the agent to explain itself is enough for it to find and fix the problem.</p>
+      <p>This is the same approach that we use when coaching a junior developer or, I would guess, a trainee in any other profession too. The big difference is that now I’m dealing with an AI, not a human with feelings. There’s no need to be gratuitously rude, even to a machine, but this certainly gives me the luxury of being a lot briefer and less gentle in my comments and questions.</p>
+      <p>When I had this interaction now, I realized that I’ve used this technique many times before, but never really paid attention to how often it worked well. So I went back through my session transcripts to see how often it paid off. (Fittingly, Claude did the searching.) It happened frequently, and in many projects. Sometimes the question causes Claude to find a cleaner fix or adjust a fact that it thought it knew. Other times, it leads to deeper changes in entire plans.</p>
+      <p>The example above is the first kind of fix. Even had we stayed with Claude’s original plan, the cost would have just been some inefficiency and a bit of code fragility. The user-visible behavior would have been fine.</p>
+      <p>The bigger payoff is when a whole plan goes. On one personal tool I’m building to organize and search my library of thousands of saved links, hundreds of the links had gone dead, or sat behind paywalls that Claude couldn’t traverse. All we had for each was a brief note from my earlier system. Claude had built a way to write summaries for them anyway, and asked me how these summaries should be tagged.</p>
+      <p>Summaries of pages it couldn’t read? That is what stopped me. I asked:</p>
+      <blockquote>
+      <p>I don’t understand. What will Claude summarize if it can’t see the page text?</p>
+      </blockquote>
+      <p>“That’s the right question, and I should have led with it,” Claude answered. “The honest answer is: not much — and the risk is that it invents.” Most of my notes were bare labels, like “Project summary: 1958-1963 PDF, 142 pages”. A summary could only restate the note, which already sat directly above it on the page, or describe a page the model had never seen. In Claude’s words: “Anything I produced would be invention dressed in the house style.”</p>
+      <p>Claude had built the whole mechanism, and gotten as far as the question of tags, without noticing that there was nothing to summarize. (“I should have caught this before building the mode rather than after,” it said.) Yet the right answer was already in its own question. Among the options it said it had “deliberately left out”, the last was not writing the summaries at all: “if a note-only summary isn’t worth having, that’s a legitimate answer and it changes the whole plan.” It offered that as an afterthought, and asked me about tags.</p>
+      <p>We dropped the summaries. Instead, each dead link now says why it is dead — blocked by an anti-bot wall, gone for good, or drawn only in JavaScript — which Claude had measured and could state without inventing anything.</p>
+      <h2>Retracing the chain</h2>
+      <p>Asking for an explanation often sends the agent back to the source. You can see it in how the answers begin: “Let me check rather than guess.” “Before I explain, I need to check one of my earlier claims.” “Let me read the exact error handling at each of the three parse sites rather than describe it from memory.”</p>
+      <p>A proposal is the end of a chain of reasoning, and deep in a session, much of that chain is the agent’s own earlier messages. Asked to explain, it has to rebuild the chain one link at a time, and this time it looks at each link.</p>
+      <p>In the opening story, my first question went after a word. Claude coins terms as it works — a “stopgap”, “hiding”, “the usual pages” — and goes on using them as if we had agreed on them. Each one is shorthand for a piece of its own reasoning, and I can’t check reasoning hidden behind a word I don’t understand. Asking what such a word means makes the agent restate the idea in plain terms. “Hiding” turned out to mean a filter that matched a list of names, and once it was said that way, the next question was obvious: which names, from which list?</p>
+      <p>Then the question narrowed. My two broad requests got fluent explanations of what Claude already believed, and the same recommendation each time. My question about step 6 was narrow enough that a recap wouldn’t do. This time Claude didn’t go back to the source at all: it answered in seconds, naming the files involved from memory. It already had every fact it needed, and the narrow question made it set two of them side by side.</p>
+      <p>Why not just object? Had I said “I don’t like this”, Claude would have had only my dislike to go on. A question forced it to reexamine its assumptions, so it could either reach the same conclusion as me or push back effectively.</p>
+      <h2>Where it doesn’t help</h2>
+      <p>Most of the time, when I ask for an explanation, I just get the explanation, and that’s fine; I needed it. Sometimes Claude revises its plan and I still don’t follow it. Once I typed “I still don’t understand. When is this used? What is filing what where? Etc.? (in short, what are you talking about?)”.</p>
+      <p>And once, explaining led the agent to a confident wrong answer. Asked about an inconsistency in its notes, Claude concluded that a preference it had recorded for me was fabricated: it could find no trace of me ever saying it. I replied, “Actually I <em>did</em> ask.” Explaining makes the agent look again, but it doesn’t make the agent right, and some facts are in my head, not in anything it can search.</p>
+      <h2>Socrates: questioning the expert</h2>
+      <p>This pattern — asking questions even when you know, or think you know, the answer — is often called the Socratic method, and has a history thousands of years old.</p>
+      <p>Socrates spent his days questioning people who were sure they knew things. In the <em>Euthyphro</em> he questions a priest who is certain he knows what piety is; in the <em>Laches</em>, two generals who are certain they know what courage is. Socrates professed to know nothing himself — the pose we still call Socratic irony — but he knew how to test an answer. Under his cross-examination — what scholars call the <em>elenchus</em> — the expert’s confident account turned out to contradict itself.</p>
+      <p>That is very nearly my position. Claude is the expert in the room: it has read every line of the code. I know the domain, I know the high-level architecture, and I know exactly what I want the product to do. What I don’t know is the detailed flow of the code, or what the agent means by the words it made up. Even when I know the right answer, I don’t know if it will break something else, or if my firm instructions will force the AI to make a bad decision. What I can do is tell when an explanation doesn’t fit what I know. So I kept asking until Claude ran into its own contradiction, which is exactly the moment the elenchus aims for.</p>
+      <p>The difference is in how it ends. Both of those dialogues end with the experts confused and no answer found. My expert went on to write the fix.</p>
+      <h2>The duck talks back</h2>
+      <p>Programmers have a name for half of this. The concept is far older, but the term “rubber-duck debugging” comes from <em>The Pragmatic Programmer</em> (Andrew Hunt and David Thomas, 1999), and its story of a programmer who carried a little rubber duck around: explain your code to the duck, line by line, and somewhere in the explaining the bug shows itself. The duck doesn’t need to know anything. The explaining does the work.</p>
+      <p>With an agent, explaining alone isn’t always enough. In the opening story, Claude had already explained the cause of the bug twice. Earlier the same day, before it ever stopped to ask me anything, a second Claude agent reviewing its work had pointed out that every kind of reader shares one list of idea types. Claude agreed in writing, and fixed it for another kind of reader by widening that reader’s filter. Then its eight-step history said it again, in step 6, and recommended the same kind of patch. Both times the cause was written down, and both times Claude reached for the filter. A rubber duck would have listened politely to both explanations. What changed Claude’s mind was a question about the one step that didn’t fit, from someone who knew how the system should work. That is Socrates’ job, not the duck’s.</p>
+      <p>So with an agent, I am the duck, but a Socratic one. I don’t need to know the answer. I need to know the domain well enough to hear which step doesn’t fit, and then to ask about it. First I ask what any word I didn’t coin means. Then I pick the one step I can’t follow and ask the agent to explain that step. It costs a question or two, and it has saved me from more than one wrong design.</p>
+      <hr>
+      <p><em>I am exploring “Vibe Engineering”: how to combine Vibe Coding with best engineering practices. To learn more, read my other articles in <a href="/writing/">this series</a> and look at my growing set of <a href="https://github.com/deg/beads-utils" target="_blank" rel="noopener noreferrer">tools for managing small and single-developer projects with AI</a>.</em></p>
+    </div>
+
+{{ARTICLE_NAV}}
+{{ARTICLE_FOOT}}
+  </div>
+</section>
+
+<div class="contact-compact">
+{{INCLUDE:_contact.html}}
+</div>
+
+</main>
+
+{{INCLUDE:_footer.html}}
+{{INCLUDE:_script.html}}
+</body>
+</html>

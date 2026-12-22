@@ -457,6 +457,15 @@ footer { border-top: 1px solid var(--line); padding: 2.2rem 0 3rem; }
 .article blockquote p { margin: 0 0 .6em; }
 .article blockquote p:last-child { margin-bottom: 0; }
 
+/* A section break, such as the one before an essay's italic footer. Short
+   and centred so it cannot be mistaken for the full-width rule above
+   .article-nav a little further down; the browser default is that same
+   full width, and a bright inset line in dark mode. */
+.article hr {
+  border: 0; border-top: 1px solid var(--line);
+  width: 5rem; margin: 2.6em auto 2em;
+}
+
 .article ul, .article ol { margin: 0 0 1.15em; padding-left: 1.4em; }
 .article li { margin-bottom: .4em; }
 
@@ -533,6 +542,7 @@ footer { border-top: 1px solid var(--line); padding: 2.2rem 0 3rem; }
   "url": "https://degel.com/writing/",
   "author": {"@type": "Person", "name": "David Goldfarb", "url": "https://degel.com/"},
   "blogPost": [
+    {"@type": "BlogPosting", "headline": "The Socratic Rubber Duck", "datePublished": "2026-12-22", "url": "https://degel.com/writing/socratic-rubber-duck/"},
     {"@type": "BlogPosting", "headline": "The Comment That Lied", "datePublished": "2026-08-27", "url": "https://degel.com/writing/comment-that-lied/"},
     {"@type": "BlogPosting", "headline": "Scheme in a Weekend, or, LLM: The Ultimate Intern", "datePublished": "2026-05-24", "url": "https://degel.com/writing/scheme-in-a-weekend/"},
     {"@type": "BlogPosting", "headline": "The Persistence of Memory", "datePublished": "2026-05-13", "url": "https://degel.com/writing/persistence-of-memory/"},
@@ -569,6 +579,11 @@ footer { border-top: 1px solid var(--line); padding: 2.2rem 0 3rem; }
     </div>
 
     <ul class="articles">
+      <li>
+        <a href="/writing/socratic-rubber-duck/">The Socratic Rubber Duck</a>
+        <p class="eyebrow"><time datetime="2026-12-22">22 December 2026</time></p>
+        <p>When a coding agent’s proposal feels wrong but I can’t say why, I don’t object: I ask it to explain. In explaining, it often finds the flaw itself. Rubber-duck debugging, with Socrates asking the questions.</p>
+      </li>
       <li>
         <a href="/writing/comment-that-lied/">The Comment That Lied</a>
         <p class="eyebrow"><time datetime="2026-08-27">27 August 2026</time></p>

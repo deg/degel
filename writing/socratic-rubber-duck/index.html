@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:site_name" content="Degel Software">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://degel.com/og.png">
+<meta property="og:image:alt" content="David Goldfarb — Fractional CTO and Software Consultant. Degel Software, every technology wave since 1980.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- The favicon is the wrench-through-D emblem from the 2001-2015 site, inlined
+     as SVG so the page fetches nothing. favicon.ico and apple-touch-icon.png
+     are for Safari, home screens and the unprompted probes; make_favicon.py
+     generates both from the same assets/degel-emblem.svg. -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI2LjIgMzEuMSAzMTguMCAzMTguMCI+CjwhLS0gVGhlIERlZ2VsIGZhdmljb246IHRoZSAyMDAxLTIwMTUgd3JlbmNoLXRocm91Z2gtRCwgcmVkcmF3biBmb3IgMTZweC4gUHJvdmVuYW5jZSBhbmQgZGVzaWduIG5vdGVzOiBtYWtlX2Zhdmljb24ucHkgLS0+CjxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0gMTU2LDExNyBMIDI1NiwxMTcgTCAxOTksMTYxIEwgMTU2LDE2MiBMIDE1NiwxMTcgeiBNIDE1NiwxODggTCAxNTksMTg1IEwgMTc3LDE5MCBMIDE4NywyMDQgTCAxODgsMjI0IEwgMTU2LDI0OSBMIDE1NiwyNDAgTCAxNzYsMjI1IEwgMTc3LDIyNCBMIDE3OCwyMjMgTCAxNzksMjIyIEwgMTc5LDIyMSBMIDE4MCwyMjAgTCAxODAsMjE5IEwgMTgxLDIxOCBMIDE4MSwyMTcgTCAxODEsMjE2IEwgMTgxLDIxNiBMIDE4MSwyMTUgTCAxODEsMjE0IEwgMTgxLDIxMiBMIDE4MSwyMTEgTCAxODAsMjEwIEwgMTgwLDIwOSBMIDE3OSwyMDggTCAxNzIsMTk4IEwgMTcyLDE5NyBMIDE3MSwxOTYgTCAxNzAsMTk1IEwgMTY5LDE5NCBMIDE2OCwxOTQgTCAxNjcsMTkzIEwgMTY2LDE5MyBMIDE2NSwxOTMgTCAxNjQsMTkyIEwgMTYzLDE5MiBMIDE2MiwxOTIgTCAxNjAsMTkzIEwgMTYwLDE5MyBMIDE1OCwxOTMgTCAxNTcsMTk0IEwgMTU2LDE5NSBMIDE1NiwxOTUgTCAxNTYsMTg4IHogTSAxNTYsMjUxIEwgMTU2LDMyMCBMIDIyMiwzMjAgTCAyMjMsMzIwIEwgMjI0LDMyMCBMIDIyNiwzMTkgTCAyMjcsMzE5IEwgMjI4LDMxOCBMIDIyOSwzMTggTCAyMzAsMzE2IEwgMjMyLDMxNiBMIDIzMywzMTQgTCAyMzQsMzEzIEwgMjM1LDMxMiBMIDIzNiwzMTEgTCAyMzYsMzA5IEwgMjM3LDMwOCBMIDIzOCwzMDYgTCAyMzgsMzA1IEwgMjU5LDIyNCBMIDI4MCwxNDMgTCAyMjEsMTg5IEwgMjA5LDIzMiBMIDE4MywyNTMgTCAxNTYsMjUxIHogTSA5MSwxMTcgTCAxNTYsMTE3IEwgMTU2LDE2MiBMIDE1NCwxNjIgTCAxMjgsMTgzIEwgMTI0LDIxMiBMIDE1NiwxODggTCAxNTYsMTk1IEwgMTM1LDIxMCBMIDEzNCwyMTEgTCAxMzMsMjEyIEwgMTMzLDIxMyBMIDEzMiwyMTMgTCAxMzIsMjE0IEwgMTMxLDIxNSBMIDEzMSwyMTYgTCAxMzEsMjE3IEwgMTMwLDIxOCBMIDEzMCwyMTkgTCAxMzAsMjIxIEwgMTMwLDIyMiBMIDEzMCwyMjMgTCAxMzEsMjI0IEwgMTMxLDIyNSBMIDEzMiwyMjYgTCAxMzIsMjI3IEwgMTM5LDIzOCBMIDE0MCwyMzkgTCAxNDAsMjQwIEwgMTQxLDI0MCBMIDE0MiwyNDEgTCAxNDMsMjQyIEwgMTQ0LDI0MiBMIDE0NSwyNDIgTCAxNDYsMjQzIEwgMTQ3LDI0MyBMIDE0OSwyNDMgTCAxNTAsMjQzIEwgMTUxLDI0MyBMIDE1MiwyNDIgTCAxNTMsMjQyIEwgMTU0LDI0MiBMIDE1NSwyNDEgTCAxNTYsMjQwIEwgMTU2LDI0OSBMIDE1NCwyNTAgTCAxNTYsMjUxIEwgMTU2LDMyMCBMIDc4LDMyMCBMIDc4LDI3NSBMIDc5LDI3NCBMIDc5LDI3NCBMIDgxLDI3MyBMIDgzLDI3MiBMIDgzLDI3MSBMIDg0LDI3MCBMIDg1LDI3MCBMIDg1LDI2OSBMIDg2LDI2OCBMIDg2LDI2NyBMIDg3LDI2NiBMIDg3LDI2NSBMIDg4LDI2NCBMIDExMSwxNzMgTCAxMTIsMTcyIEwgMTEyLDE3MSBMIDExMiwxNjkgTCAxMTIsMTY4IEwgMTEyLDE2OCBMIDExMSwxNjcgTCAxMTEsMTY2IEwgMTEwLDE2NSBMIDExMCwxNjQgTCAxMDksMTY0IEwgMTA4LDE2MyBMIDEwOCwxNjIgTCAxMDcsMTYyIEwgMTA2LDE2MSBMIDEwNSwxNjEgTCAxMDQsMTYxIEwgMTAyLDE2MSBMIDc4LDE2MSBMIDc4LDEyNCBMIDc5LDEyMyBMIDgxLDEyMSBMIDgyLDEyMCBMIDg0LDExOSBMIDg1LDExOCBMIDg1LDExOCBMIDg3LDExNyBMIDg4LDExNyBMIDg5LDExNyBMIDkxLDExNyB6IE0gNzgsMzIwIEwgMzksMzIwIEwgMzgsMzIwIEwgMzcsMzIwIEwgMzYsMzIwIEwgMzUsMzE5IEwgMzQsMzE5IEwgMzMsMzE4IEwgMzMsMzE4IEwgMzIsMzE3IEwgMzEsMzE3IEwgMzEsMzE2IEwgMzAsMzE1IEwgMzAsMzE0IEwgMzAsMzE0IEwgMjksMzEyIEwgMjksMzEyIEwgMjksMzEwIEwgMjksMzA4IEwgMjksMzA2IEwgMzAsMzA1IEwgNTIsMjE4IEwgNzQsMTMyIEwgNzQsMTMxIEwgNzUsMTMwIEwgNzYsMTI4IEwgNzcsMTI2IEwgNzgsMTI0IEwgNzgsMTYxIEwgNzQsMTYxIEwgNDQsMjc2IEwgNzIsMjc2IEwgNzMsMjc2IEwgNzUsMjc2IEwgNzYsMjc1IEwgNzgsMjc1IEwgNzgsMzIwIHoiLz4KPHBhdGggZmlsbD0iIzJiN2ZkNiIgZD0iTSAyNDEsMTI4IEwgMjUyLDg0IEwgMjc5LDY0IEwgMzA4LDY2IEwgMjc0LDkyIEwgMjc0LDExMyBMIDI4NSwxMjcgTCAzMDQsMTMxIEwgMzM4LDEwNSBMIDMzMywxMzQgTCAzMDcsMTU0IEwgMjYyLDE1NSBMIDIyMSwxODkgTCAyMDksMjMyIEwgMTgzLDI1MyBMIDE1NCwyNTEgTCAxODksMjI0IEwgMTg3LDIwNCBMIDE3NywxOTAgTCAxNTgsMTg0IEwgMTIyLDIxMSBMIDEyOCwxODMgTCAxNTQsMTYyIEwgMTk5LDE2MiBMIDE5OSwxNjEgTCAyNDEsMTI4IHoiLz4KPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTSAyMzgsMTI2IEwgMjQ5LDgzIEwgMjQ5LDgyIEwgMjUwLDgyIEwgMjUwLDgyIEwgMjc3LDYxIEwgMjc3LDYxIEwgMjc4LDYxIEwgMjc4LDYxIEwgMjgwLDYwIEwgMzA4LDYzIEwgMzA5LDYzIEwgMzA5LDYzIEwgMzEwLDY0IEwgMzEwLDY0IEwgMzEwLDY0IEwgMzEwLDY0IEwgMzExLDY1IEwgMzExLDY1IEwgMzExLDY2IEwgMzExLDY3IEwgMzExLDY4IEwgMzEwLDY4IEwgMzEwLDY4IEwgMzEwLDY5IEwgMjc4LDk0IEwgMjc3LDExMiBMIDI4NywxMjQgTCAzMDQsMTI4IEwgMzM2LDEwMiBMIDMzNiwxMDIgTCAzMzcsMTAyIEwgMzM3LDEwMiBMIDMzOCwxMDIgTCAzMzgsMTAyIEwgMzM4LDEwMiBMIDMzOSwxMDIgTCAzNDAsMTAyIEwgMzQxLDEwMyBMIDM0MSwxMDQgTCAzNDEsMTA0IEwgMzQxLDEwNCBMIDM0MSwxMDUgTCAzNDEsMTA1IEwgMzM2LDEzNCBMIDMzNiwxMzUgTCAzMzYsMTM1IEwgMzM2LDEzNiBMIDMzNSwxMzYgTCAzMDksMTU3IEwgMzA4LDE1NyBMIDMwNywxNTcgTCAyNjQsMTU4IEwgMjM4LDE3OSBMIDIzNiwxNzMgTCAyNjAsMTUzIEwgMjYxLDE1MyBMIDI2MiwxNTIgTCAzMDYsMTUxIEwgMzMwLDEzMiBMIDMzNCwxMTIgTCAzMDYsMTM0IEwgMzA2LDEzNCBMIDMwNSwxMzQgTCAzMDQsMTM0IEwgMzA0LDEzNCBMIDI4NCwxMzAgTCAyODQsMTI5IEwgMjgzLDEyOSBMIDI4MiwxMjggTCAyNzIsMTE1IEwgMjcxLDExNCBMIDI3MSwxMTMgTCAyNzEsOTIgTCAyNzIsOTIgTCAyNzIsOTEgTCAyNzIsOTAgTCAyNzIsOTAgTCAyNzIsOTAgTCAyNzIsOTAgTCAzMDAsNjggTCAyODAsNjcgTCAyNTUsODYgTCAyNDQsMTI4IEwgMjQzLDEyOSBMIDI0MywxMzAgTCAyMjQsMTQ1IEwgMjIyLDEzOSBMIDIzOCwxMjYgeiBNIDIzOCwxNzkgTCAyMjMsMTkxIEwgMjEyLDIzMyBMIDIxMSwyMzQgTCAyMTEsMjM1IEwgMjExLDIzNSBMIDE4NSwyNTUgTCAxODQsMjU2IEwgMTg0LDI1NiBMIDE4MywyNTYgTCAxODIsMjU2IEwgMTU0LDI1NCBMIDE1NCwyNTQgTCAxNTMsMjU0IEwgMTUzLDI1MyBMIDE1MiwyNTMgTCAxNTIsMjUzIEwgMTUyLDI1MiBMIDE1MiwyNTIgTCAxNTEsMjUxIEwgMTUxLDI1MCBMIDE1MiwyNTAgTCAxNTIsMjQ5IEwgMTUyLDI0OSBMIDE1MiwyNDkgTCAxNTIsMjQ5IEwgMTUyLDI0OCBMIDE4NSwyMjMgTCAxODQsMjA1IEwgMTc1LDE5MyBMIDE1OSwxODggTCAxMjQsMjEzIEwgMTI0LDIxNCBMIDEyNCwyMTQgTCAxMjMsMjE0IEwgMTIyLDIxNCBMIDEyMiwyMTQgTCAxMjEsMjE0IEwgMTIwLDIxMyBMIDEyMCwyMTIgTCAxMjAsMjEyIEwgMTE5LDIxMSBMIDExOSwyMTAgTCAxMTksMjEwIEwgMTI1LDE4MiBMIDEyNSwxODIgTCAxMjYsMTgxIEwgMTUyLDE1OSBMIDE1NCwxNTkgTCAxNTQsMTU5IEwgMTU0LDE1OCBMIDE5OCwxNTggTCAyMjIsMTM5IEwgMjI0LDE0NSBMIDIwMSwxNjQgTCAyMDEsMTY0IEwgMjAxLDE2NCBMIDIwMCwxNjQgTCAxOTksMTY1IEwgMTU2LDE2NSBMIDEzMSwxODUgTCAxMjcsMjAzIEwgMTU2LDE4MiBMIDE1NywxODEgTCAxNTgsMTgxIEwgMTU4LDE4MSBMIDE1OSwxODEgTCAxNzgsMTg3IEwgMTc4LDE4NyBMIDE3OCwxODggTCAxNzksMTg4IEwgMTkwLDIwMiBMIDE5MCwyMDMgTCAxOTEsMjA0IEwgMTkyLDIyNCBMIDE5MiwyMjUgTCAxOTEsMjI2IEwgMTkxLDIyNiBMIDE5MSwyMjcgTCAxOTAsMjI3IEwgMTYzLDI0OCBMIDE4MiwyNTAgTCAyMDYsMjMxIEwgMjE4LDE4OCBMIDIxOCwxODggTCAyMTksMTg3IEwgMjM2LDE3MyBMIDIzOCwxNzkgeiIvPgo8cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNIDIwNywxNjkgTCAyNDUsMTM4IEwgMjQ1LDEzOCBMIDI0NiwxMzggTCAyNDcsMTM4IEwgMjQ3LDEzOCBMIDI0OCwxMzggTCAyNDksMTM5IEwgMjQ5LDEzOSBMIDI1MCwxMzkgTCAyNTAsMTQwIEwgMjUzLDE0MyBMIDI1MywxNDQgTCAyNTQsMTQ0IEwgMjU0LDE0NSBMIDI1NCwxNDYgTCAyNTQsMTQ3IEwgMjU0LDE0NyBMIDI1MywxNDggTCAyNTMsMTQ4IEwgMjUzLDE0OSBMIDI1MywxNDkgTCAyMTUsMTc5IEwgMjE1LDE3OSBMIDIxNSwxNzkgTCAyMTQsMTc5IEwgMjE0LDE3OSBMIDIxMywxNzggTCAyMTIsMTc4IEwgMjEyLDE3OCBMIDIxMiwxNzcgTCAyMTEsMTc3IEwgMjA5LDE3NCBMIDIwOCwxNzMgTCAyMDgsMTcyIEwgMjA4LDE3MSBMIDIwNywxNzAgTCAyMDcsMTcwIEwgMjA3LDE3MCBMIDIwNywxNzAgTCAyMDcsMTY5IEwgMjA3LDE2OSBMIDIwNywxNjkgeiIvPgo8cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNIDI1MCwxMzYgTCAyNTEsMTM2IEwgMjUyLDEzNyBMIDI1MiwxMzcgTCAyNTMsMTM4IEwgMjUzLDEzOCBMIDI1NSwxNDEgTCAyNTYsMTQyIEwgMjU2LDE0MiBMIDI1NywxNDQgTCAyNTcsMTQ1IEwgMjU3LDE0NiBMIDI1NywxNDcgTCAyNTcsMTQ4IEwgMjU2LDE0OSBMIDI1NiwxNDkgTCAyNTYsMTUwIEwgMjU1LDE1MSBMIDI1NSwxNTEgTCAyNTUsMTUxIEwgMjU0LDE1MiBMIDI1MSwxNDYgTCAyNTEsMTQ2IEwgMjUxLDE0NiBMIDI1MSwxNDUgTCAyNTAsMTQ1IEwgMjUwLDEzNiB6IE0gMjI2LDE1MCBMIDI0MywxMzYgTCAyNDMsMTM2IEwgMjQ0LDEzNiBMIDI0NSwxMzUgTCAyNDYsMTM1IEwgMjQ2LDEzNSBMIDI0NywxMzUgTCAyNDgsMTM1IEwgMjQ4LDEzNSBMIDI0OSwxMzUgTCAyNTAsMTM2IEwgMjUwLDEzNiBMIDI1MCwxNDUgTCAyNTAsMTQ1IEwgMjUwLDE0NSBMIDI1MCwxNDUgTCAyNTAsMTQ1IEwgMjUwLDE0NSBMIDI0OCwxNDIgTCAyNDgsMTQxIEwgMjQ3LDE0MSBMIDI0NywxNDEgTCAyNDcsMTQxIEwgMjI5LDE1NiBMIDIyNiwxNTAgeiBNIDI1NCwxNTIgTCAyNTEsMTQ2IEwgMjUxLDE0NiBMIDIzMiwxNjIgTCAyMzQsMTY4IEwgMjU0LDE1MiB6IE0gMjA2LDE2NiBMIDIyNiwxNTAgTCAyMjksMTU2IEwgMjA5LDE3MSBMIDIwOSwxNzIgTCAyMDksMTcyIEwgMjA5LDE3MiBMIDIxMCwxNzIgTCAyMTAsMTczIEwgMjEwLDE3MyBMIDIxMCwxNzMgTCAyMTIsMTc2IEwgMjEyLDE3NiBMIDIxMywxNzYgTCAyMTMsMTc3IEwgMjEzLDE3NyBMIDIxMywxNzcgTCAyMTMsMTc2IEwgMjMyLDE2MiBMIDIzNCwxNjggTCAyMTcsMTgyIEwgMjE3LDE4MiBMIDIxNywxODIgTCAyMTYsMTgyIEwgMjE1LDE4MiBMIDIxNCwxODIgTCAyMTMsMTgyIEwgMjEyLDE4MSBMIDIxMSwxODEgTCAyMTAsMTgwIEwgMjEwLDE4MCBMIDIwOSwxNzkgTCAyMDYsMTc2IEwgMjA2LDE3NSBMIDIwNiwxNzUgTCAyMDUsMTc0IEwgMjA1LDE3NCBMIDIwNSwxNzMgTCAyMDUsMTcyIEwgMjA1LDE3MSBMIDIwNSwxNzAgTCAyMDUsMTY5IEwgMjA1LDE2OSBMIDIwNSwxNjggTCAyMDUsMTY4IEwgMjA1LDE2NyBMIDIwNSwxNjcgTCAyMDYsMTY2IHoiLz4KPHBhdGggZmlsbD0iIzAwMDAwMCIgZD0iTSAxNTUsMjI1IEwgMTU0LDIyNSBMIDE1MywyMjUgTCAxNTMsMjI0IEwgMTUyLDIyNCBMIDE1MiwyMjQgTCAxNTAsMjIzIEwgMTUwLDIyMiBMIDE0OSwyMjEgTCAxNDksMjIxIEwgMTQ5LDIxOSBMIDE0OCwyMTkgTCAxNDgsMjE4IEwgMTQ4LDIxNyBMIDE0OSwyMTYgTCAxNDksMjE2IEwgMTQ5LDIxNSBMIDE0OSwyMTUgTCAxNTAsMjE0IEwgMTUwLDIxMyBMIDE1MiwyMTIgTCAxNTIsMjEyIEwgMTUzLDIxMiBMIDE1NCwyMTEgTCAxNTUsMjExIEwgMTU3LDIxMSBMIDE1OCwyMTEgTCAxNTgsMjEyIEwgMTU5LDIxMiBMIDE1OSwyMTIgTCAxNjAsMjEzIEwgMTYxLDIxNCBMIDE2MiwyMTUgTCAxNjIsMjE1IEwgMTYyLDIxNiBMIDE2MiwyMTcgTCAxNjIsMjE4IEwgMTYyLDIxOSBMIDE2MiwyMTkgTCAxNjIsMjIwIEwgMTYyLDIyMSBMIDE2MiwyMjEgTCAxNjEsMjIyIEwgMTYwLDIyMyBMIDE1OSwyMjQgTCAxNTksMjI0IEwgMTU4LDIyNCBMIDE1NywyMjUgTCAxNTUsMjI1IHoiLz4KPC9zdmc+Cg==" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Cloudflare Web Analytics — the only external request this site makes, see
+     DECISIONS.md Round 12 and website-efe.3. defer/module so it cannot delay
+     render; if it fails to load the page is unaffected and simply does not
+     report. No cookie, no fingerprint, so no consent banner. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "843461edb7c341b882f287b5aaf865fb"}'></script>
+<title>The Socratic Rubber Duck &mdash; David Goldfarb</title>
+<meta name="description" content="When a coding agent’s proposal feels wrong but I can’t say why, I don’t object: I ask it to explain. In explaining, it often finds the flaw itself. Rubber-duck debugging, with Socrates asking the questions.">
+<meta property="og:title" content="The Socratic Rubber Duck">
+<meta property="og:description" content="When a coding agent’s proposal feels wrong but I can’t say why, I don’t object: I ask it to explain. In explaining, it often finds the flaw itself. Rubber-duck debugging, with Socrates asking the questions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://degel.com/writing/socratic-rubber-duck/">
+<link rel="canonical" href="https://degel.com/writing/socratic-rubber-duck/">
+<style>
+/* ============ tokens ============ */
+:root {
+  --paper:      #daeae9;   /* Nirlat Zircon Ice 0664, softened ~18% toward white */
+  --card:       #ffffff;
+  --ink:        #17202d;
+  --muted:      #3f4b5d;
+  --faint:      #4f5d73;
+  --line:       #b7cdcc;
+  --accent:     #0038b8;   /* flag blue */
+  --accent-ink: #ffffff;
+  --accent-dim: #dce5f7;
+  --chip-bg:    transparent;
+  --shadow:     0 1px 2px rgba(23,32,45,.06), 0 8px 24px rgba(23,32,45,.07);
+  /* era spectrum: one color per technology wave, ending in flag blue */
+  --w1: #6d28d9;  /* Lisp & first AI */
+  --w2: #0c655c;  /* Windows/vision/translation */
+  --w3: #a8380a;  /* first internet boom */
+  --w4: #be185d;  /* mobile */
+  --w5: #0f6530;  /* modern web & NLP */
+  --w6: #0038b8;  /* AI now = flag blue */
+  --tint-a: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  --deep:       #16242a;   /* dark bookend: nav, contact, footer */
+  --deep-ink:   #e8f0f0;
+  --deep-muted: #9db2b5;
+  --deep-accent:#8fb3ff;
+  --tint-b: color-mix(in srgb, #ffffff 45%, var(--paper));
+  --spectrum: linear-gradient(90deg, var(--w1), var(--w2), var(--w3), var(--w4), var(--w5), var(--w6));
+  /* card accents: six hue families >=45deg apart, uniform chroma, stepped per
+     surface. Deliberately NOT --w1..--w6, which mean technology ERAS -- those
+     have a 3x chroma spread (0.078-0.241) because each was picked for its own
+     wave, so as a set some shout and some read gray. Validated on both surfaces
+     via the dataviz validate_palette.js six checks. */
+  --c1: #5b6c0b; --c2: #8e3d5b; --c3: #8b77c4; --c4: #005a91; --c5: #ad6037; --c6: #209c7c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #0e171a;
+    --card:       #152225;
+    --ink:        #e7ecf3;
+    --muted:      #a5b1c2;
+    --faint:      #7f8ca0;
+    --line:       #26383b;
+    --accent:     #6f98ff;
+    --accent-ink: #0c1220;
+    --accent-dim: #1d2a45;
+    --chip-bg:    #f2f4f7;
+    --shadow:     0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.35);
+    --w1: #a78bfa; --w2: #2dd4bf; --w3: #fb923c; --w4: #f472b6; --w5: #4ade80; --w6: #6f98ff;
+    --c1: #6f831a; --c2: #ad5072; --c3: #9881d7; --c4: #1974b3; --c5: #c46d3e; --c6: #16ab87;
+    --deep: #0a1316;
+    --tint-b: color-mix(in srgb, #ffffff 6%, var(--paper));
+  }
+}
+:root[data-theme="dark"] {
+  --paper:      #0e171a;
+  --card:       #152225;
+  --ink:        #e7ecf3;
+  --muted:      #a5b1c2;
+  --faint:      #7f8ca0;
+  --line:       #26383b;
+  --accent:     #6f98ff;
+  --accent-ink: #0c1220;
+  --accent-dim: #1d2a45;
+  --chip-bg:    #f2f4f7;
+  --shadow:     0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.35);
+  --w1: #a78bfa; --w2: #2dd4bf; --w3: #fb923c; --w4: #f472b6; --w5: #4ade80; --w6: #6f98ff;
+  --c1: #6f831a; --c2: #ad5072; --c3: #9881d7; --c4: #1974b3; --c5: #c46d3e; --c6: #16ab87;
+  --deep: #0a1316;
+  --tint-b: color-mix(in srgb, #ffffff 6%, var(--paper));
+}
+
+/* ============ base ============ */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 450 1.15rem/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
+.mono  { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+h1, h2, h3 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+img { max-width: 100%; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+.eyebrow {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .8rem; font-weight: 500; letter-spacing: .11em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ============ flag glyph ============ */
+.flag { display: inline-block; width: 1em; height: 1.35em; vertical-align: -0.22em; }
+.flag .pole { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.flag .cloth { fill: var(--accent); }
+.flag.ghost .cloth { fill: none; stroke: currentColor; stroke-width: 1.4; }
+
+/* ============ nav ============ */
+nav[aria-label="Site"] {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--deep) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+nav[aria-label="Site"]::after { content: ""; display: block; height: 3px; background: var(--spectrum); }
+.nav-inner { display: flex; align-items: center; gap: 1.5rem; padding: .8rem 1.5rem; max-width: 68rem; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: .5rem; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.15rem; font-weight: 600; color: var(--deep-ink); letter-spacing: .01em; }
+.brand:hover { text-decoration: none; }
+.nav-links { display: flex; gap: 1.4rem; margin-left: auto; align-items: center; }
+.nav-links a { color: #c4d1d4; font-size: .94rem; font-weight: 500; white-space: nowrap; }
+.nav-links a:hover { color: var(--deep-ink); text-decoration: none; }
+.nav-links a.cta {
+  color: #0d1726; background: var(--deep-accent);
+  padding: .45rem .95rem; border-radius: 999px; font-weight: 600;
+}
+.nav-links a.cta:hover { filter: brightness(1.08); }
+/* Below this width the row of links does not fit beside the brand: it wrapped
+   labels onto two lines ("What I / do"), from 660px to 760px with five links
+   and to 820px once Toys made six. 54rem (864px) leaves room for system
+   fonts wider than the Mac's. Phones and portrait tablets get brand + CTA. */
+@media (max-width: 54rem) { .nav-links a:not(.cta) { display: none; } }
+
+/* ============ hero ============ */
+header.hero { padding: 6rem 0 3rem; background: linear-gradient(180deg, var(--tint-a), var(--paper)); }
+.waveband { line-height: 0; }
+.waveband svg { width: 100%; height: 110px; display: block; }
+.waveband.divider svg { height: 54px; }
+.waveband.flip svg { transform: scaleX(-1); }
+.on-tinta { background: var(--tint-a); }
+.on-paper { background: var(--paper); }
+.on-tintb { background: var(--tint-b); }
+.hero h1 {
+  font-size: clamp(2.7rem, 7vw, 4.6rem);
+  letter-spacing: -0.015em;
+  margin: 1.1rem 0 1.4rem;
+}
+.hero .lede { max-width: 38em; font-size: 1.22rem; color: var(--muted); }
+.hero .lede strong { color: var(--ink); font-weight: 600; }
+.hero-ctas { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: 2.1rem; }
+.btn {
+  display: inline-block; padding: .7rem 1.4rem; border-radius: 999px;
+  font-weight: 600; font-size: .98rem;
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); text-decoration: none; }
+.btn.quiet { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.btn.quiet:hover { border-color: var(--faint); text-decoration: none; }
+.hero .kicker { margin-top: 3rem; font-size: .78rem; color: var(--faint); letter-spacing: .12em; }
+
+/* ============ sections ============ */
+section { padding: 5.5rem 0; }
+#services { background: var(--tint-a); }
+#work { background: var(--tint-a); }
+#writing { background: var(--tint-b); }
+#contact { background: var(--deep); }
+.section-head { margin-bottom: 2.6rem; max-width: 42em; }
+.section-head h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: .5rem 0 .9rem; }
+.section-head p { color: var(--muted); }
+.he { unicode-bidi: isolate; }
+
+/* ============ waves timeline ============ */
+.waves { position: relative; margin-left: .55rem; }
+.waves::before {
+  content: ""; position: absolute; left: 0; top: .4rem; bottom: .4rem;
+  width: 3px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--w1), var(--w2), var(--w3), var(--w4), var(--w5), var(--w6));
+}
+.wave.w1 { --wc: var(--w1); } .wave.w2 { --wc: var(--w2); } .wave.w3 { --wc: var(--w3); }
+.wave.w4 { --wc: var(--w4); } .wave.w5 { --wc: var(--w5); } .wave.w6 { --wc: var(--w6); }
+.wave .marker .cloth { fill: var(--wc, var(--accent)); stroke: none; }
+.wave .years { color: var(--wc, var(--muted)); font-weight: 600; }
+.wave { position: relative; padding: 0 0 3rem 2.4rem; }
+.wave:last-child { padding-bottom: .5rem; }
+.wave .marker {
+  position: absolute; left: -0.62rem; top: -0.1rem;
+  width: 1.35rem; height: 1.8rem; color: var(--faint);
+  background: var(--paper);
+}
+.wave .years { display: block; margin-bottom: .35rem; }
+.wave h3 { font-size: 1.35rem; margin-bottom: .55rem; }
+.wave p { color: var(--muted); max-width: 44em; }
+.wave .body p + p { margin-top: .6rem; }
+.wave .aside { display: block; margin-top: .5rem; font-size: .88rem; color: var(--faint); font-style: italic; }
+.wave.now .marker { color: var(--accent); }
+.wave.now h3 { color: var(--accent); }
+.wave.now p { color: var(--ink); }
+
+/* flag-plant animation */
+@media (prefers-reduced-motion: no-preference) {
+  .wave .marker, .wave .body { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+  .wave .marker { transition-delay: .1s; transform: translateY(20px); }
+  .wave.seen .marker, .wave.seen .body { opacity: 1; transform: none; }
+}
+
+/* era artifacts */
+.artifacts { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.05rem; align-items: center; }
+.artifacts .chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--chip-bg); border-radius: 7px;
+  padding: .38rem .7rem; height: 2.5rem;
+  position: relative; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.artifacts .chip:hover { transform: scale(1.9); z-index: 5; background: #fff; box-shadow: var(--shadow); }
+.artifacts img { max-height: 1.5rem; width: auto; filter: grayscale(1) contrast(.92); opacity: .85; transition: filter .25s ease, opacity .25s ease; }
+.artifacts .chip:hover img { filter: none; opacity: 1; }
+.artifacts .chip.color-chip img { filter: none; opacity: 1; }
+.artifacts .label { font-size: .72rem; color: var(--faint); letter-spacing: .1em; text-transform: uppercase; font-family: ui-monospace, "SF Mono", Menlo, monospace; margin-right: .3rem; }
+
+/* ============ services ============ */
+.svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.3rem; }
+.svc {
+  background: color-mix(in srgb, var(--sc, var(--accent)) 4%, var(--card));
+  border: 1px solid var(--line); border-radius: 14px;
+  padding: 1.7rem 1.6rem 1.8rem; box-shadow: var(--shadow);
+}
+/* Era spectrum in reading order: the grid runs w1->w6 the same direction as
+   every waveband and --spectrum. Keeps the two near-identical pairs
+   (w2/w5, w1/w6 - both under dE 30) from ever landing side by side, at
+   either breakpoint. Renumber these if the cards are ever reordered. */
+.svc.s1 { --sc: var(--c1); } .svc.s2 { --sc: var(--c2); }
+.svc.s3 { --sc: var(--c3); } .svc.s4 { --sc: var(--c4); }
+.svc.s5 { --sc: var(--c5); } .svc.s6 { --sc: var(--c6); }
+.mid-cta { margin-top: 2.6rem; }
+.svc h3 { font-size: 1.28rem; margin: 0 0 .7rem; border-top: 3px solid var(--sc, var(--accent)); padding-top: .9rem; }
+.svc p { color: var(--muted); font-size: 1.02rem; }
+.svc .flag { width: 1.05rem; height: 1.45rem; color: var(--faint); }
+
+/* ============ work ============ */
+.work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.3rem; }
+.case {
+  /* Same 4% accent wash as .svc, so both card grids share one surface
+     treatment. The bar styling deliberately differs (4px flush to the
+     card edge here, 3px inset above the heading there); the colour does not. */
+  background: color-mix(in srgb, var(--cc, var(--accent)) 4%, var(--card));
+  border: 1px solid var(--line); border-radius: 14px;
+  border-top: 4px solid var(--cc, var(--line));
+  padding: 1.5rem 1.5rem 1.4rem; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: .75rem;
+}
+.case[data-client="marketbuzzr"] { --cc: var(--c1); }
+.case[data-client="heidibrun"] { --cc: var(--c2); }
+.case[data-client="basis-technology"] { --cc: var(--c3); }
+.case[data-client="basistech"] { --cc: var(--c4); }
+.case[data-client="family-health"] { --cc: var(--c5); }
+.case[data-client="vierally"] { --cc: var(--c6); }
+.case .sector { color: var(--accent); }
+.case .client { display: flex; align-items: center; gap: .55rem; }
+/* --chip-bg is transparent in light and #f2f4f7 in both dark blocks, so this
+   one rule gives dark-artwork client marks a plate to sit on in dark mode
+   and changes nothing in light. basistech.svg and basis-technology.svg carry
+   their wordmark IN the artwork, so without it the client's name — not just
+   a logo — disappears into the card. */
+.case .client img { height: 1.5rem; width: auto; border-radius: 4px; background: var(--chip-bg); padding: 2px 4px; }
+.case .client img.wide { height: 1.15rem; }
+.case .client a { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+.case p { color: var(--muted); font-size: 1rem; }
+
+/* ============ quotes ============ */
+.quotes-head { margin-top: 3.2rem; padding-top: 2.4rem; border-top: 1px solid var(--line); }
+.quotes-head .quotes-note { color: var(--muted); font-size: .95rem; margin-top: .4rem; }
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.6rem; margin-top: 1.6rem; }
+.quotes figure { margin: 0; padding-left: 1.1rem; border-left: 3px solid var(--qc, var(--accent)); }
+.quotes figure:nth-child(1) { --qc: var(--c1); }
+.quotes figure:nth-child(2) { --qc: var(--c2); }
+.quotes figure:nth-child(3) { --qc: var(--c3); }
+.quotes figure:nth-child(4) { --qc: var(--c4); }
+.quotes figure:nth-child(5) { --qc: var(--c5); }
+.quotes figure:nth-child(6) { --qc: var(--c6); }
+.quotes blockquote {
+  margin: 0 0 .8rem;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-style: italic; font-size: 1.06rem; line-height: 1.55; color: var(--ink);
+}
+.quotes figcaption { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .72rem; letter-spacing: .06em; color: var(--faint); }
+
+/* ============ writing lists ============ */
+/* Shared: the /writing/ index and the home page's generated teaser both
+   render <ul class="articles">. The teaser omits the blurb. */
+.articles { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; max-width: 46em; }
+.articles li { border-left: 3px solid var(--ac, var(--accent)); padding-left: 1.1rem; }
+/* Cycles through all six so essay 5+ is never left on --accent, which is the
+   same hex as --w6 and made essays 1 and 5 identical. */
+.articles li:nth-child(6n+1) { --ac: var(--c1); }
+.articles li:nth-child(6n+2) { --ac: var(--c2); }
+.articles li:nth-child(6n+3) { --ac: var(--c3); }
+.articles li:nth-child(6n+4) { --ac: var(--c4); }
+.articles li:nth-child(6n+5) { --ac: var(--c5); }
+.articles li:nth-child(6n+6) { --ac: var(--c6); }
+.articles a {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.18rem; font-weight: 600; color: var(--ink);
+}
+.articles a:hover { color: var(--accent); }
+.articles p { color: var(--muted); font-size: .98rem; margin-top: .3rem; }
+.more-writing { margin-top: 1.8rem; font-size: .85rem; }
+.articles.teaser li { padding-bottom: .1rem; }
+.articles.teaser .eyebrow { margin-top: .25rem; }
+
+/* ============ about ============ */
+.about-row { display: flex; gap: 2.5rem; align-items: flex-start; flex-wrap: wrap; }
+.about-row .portrait {
+  width: 9.5rem; height: auto; border-radius: 12px; border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.about-row .facts { flex: 1; min-width: 16rem; }
+.about-row .facts p { color: var(--muted); max-width: 42em; margin-bottom: 1.3rem; }
+.cred { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.cred li {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .82rem;
+  color: var(--muted); display: flex; gap: .6rem; align-items: baseline;
+}
+.cred li::before { content: "—"; color: var(--accent); }
+
+/* ============ contact ============ */
+.contact { text-align: left; }
+.contact .eyebrow { color: var(--deep-muted); }
+.contact h2 { color: var(--deep-ink); }
+.contact .big-mail a { color: var(--deep-accent); }
+.contact h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin: .5rem 0 1rem; }
+.contact .big-mail {
+  font-family: "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: clamp(1.3rem, 3.4vw, 2rem); font-weight: 600;
+}
+.contact-meta { margin-top: 1.6rem; display: flex; gap: 1.8rem; flex-wrap: wrap; font-size: .92rem; color: var(--deep-muted); }
+.contact-meta a { color: var(--deep-muted); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--deep-muted) 40%, transparent); text-underline-offset: 3px; }
+.contact-meta a:hover { color: var(--deep-ink); }
+/* The same block, scaled down for a page other than home. _contact.html closes
+   the home page, where a 2.7rem headline is the point; at the foot of an essay
+   or the Toys page it shouts over what it follows. Lived in _style-article.html
+   until a second kind of page needed it. */
+.contact-compact section { padding: 3.4rem 0; }
+.contact-compact .contact h2 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
+.contact-compact .contact .big-mail { font-size: clamp(1.1rem, 2vw, 1.3rem); }
+.contact-compact .contact-meta { margin-top: 1.2rem; font-size: .86rem; }
+
+/* ============ footer ============ */
+footer { border-top: 1px solid var(--line); padding: 2.2rem 0 3rem; }
+.foot-inner { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; font-size: .84rem; color: var(--faint); }
+#era-span[role="link"] { cursor: pointer; text-decoration: underline dotted transparent; text-underline-offset: 3px; transition: text-decoration-color .2s, color .2s; }
+#era-span[role="link"]:hover, #era-span[role="link"]:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+</style>
+<style>
+/* ============ article pages ============
+   Included only by /writing/ pages, after _style.html. Purely additive:
+   every rule is scoped under .article or .article-head, so nothing here
+   can reach the home page or the service pages.
+
+   Tokens only — no new colors — so dark mode follows _style.html with no
+   @media or [data-theme] block of its own.                             */
+
+:root { --col: 41.4rem; }   /* 36em at the body's 1.15rem */
+.article-head { max-width: var(--col); margin: 0 auto 2.4rem; }
+/* The way back, above the title. Mono and small so it reads as navigation
+   rather than as a kicker — the "Field notes" eyebrow that used to sit here
+   was dropped precisely because it looked like a label and explained
+   nothing. */
+.article-back {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .78rem; letter-spacing: .06em;
+  margin-bottom: 1.1rem;
+}
+.article-back a { color: var(--faint); }
+.article-back a:hover { color: var(--accent); }
+.article-head h1 {
+  font-size: clamp(2rem, 4.4vw, 2.9rem);
+  margin: .5rem 0 .9rem;
+}
+.article-head .standfirst {
+  font-size: 1.22rem; color: var(--muted); max-width: 34em;
+}
+.article-meta {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.1rem;
+  margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line);
+}
+
+/* ---- prose ----
+   The base resets p/h* margins to 0 and every section supplies its own
+   spacing, so an article body has nothing to inherit. Restore it here.
+   Measure: 36em, a shade under .lede's 38em. At the body's own 1.15rem
+   that is roughly 70 characters per line — inside the 45-75 range that
+   long-form prose reads best at, where 38em sits right at its edge.
+   Head, body, prev/next and foot all share it so the column has ONE left
+   edge — via --col rather than a repeated `36em`, because `em` resolves
+   against each element's OWN font-size: the foot sets .92rem, so `36em`
+   there is 530px, not 662px, and the line indented past the cards.
+
+   CENTERED, unlike .lede and .section-head. Those sit left because the
+   home page's grids fill the rest of the 68rem .wrap; an article page
+   has only the one narrow column, so left-aligning it strands half the
+   viewport and reads as unfinished.                                    */
+.article { margin-inline: auto; max-width: var(--col); font-size: 1.15rem; line-height: 1.75; }
+.article > p { margin: 0 0 1.15em; }
+.article > p:last-child { margin-bottom: 0; }
+
+.article h2 {
+  font-size: clamp(1.35rem, 2.6vw, 1.62rem);
+  margin: 2.5em 0 .55em;
+}
+.article h2:first-child { margin-top: 0; }
+
+/* Prose links carry a color-only distinction otherwise: the base rule is
+   text-decoration: none site-wide, which is right for nav and CTAs but
+   not for a paragraph with ten inline links. */
+.article a {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.article a:hover { text-decoration-color: var(--accent); }
+
+.article strong { font-weight: 650; }
+.article em { font-style: italic; }
+
+.article blockquote {
+  margin: 1.6em 0; padding-left: 1.1rem;
+  border-left: 3px solid var(--accent);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-style: italic; color: var(--ink);
+}
+.article blockquote p { margin: 0 0 .6em; }
+.article blockquote p:last-child { margin-bottom: 0; }
+
+/* A section break, such as the one before an essay's italic footer. Short
+   and centred so it cannot be mistaken for the full-width rule above
+   .article-nav a little further down; the browser default is that same
+   full width, and a bright inset line in dark mode. */
+.article hr {
+  border: 0; border-top: 1px solid var(--line);
+  width: 5rem; margin: 2.6em auto 2em;
+}
+
+.article ul, .article ol { margin: 0 0 1.15em; padding-left: 1.4em; }
+.article li { margin-bottom: .4em; }
+
+/* ---- code ----
+   No pre/code rules exist in _style.html at all. overflow-x is required,
+   not cosmetic: the Scheme REPL transcript prints a 78-digit result, and
+   without it the whole page scrolls sideways on a phone. */
+.article pre {
+  margin: 1.5em 0; padding: 1.05rem 1.15rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: .84rem; line-height: 1.55; color: var(--ink);
+  tab-size: 2;
+}
+.article code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: .88em;
+  background: var(--tint-a); border-radius: 4px;
+  /* .22em, not .34em: the box's right padding reads as a word space when a
+     code span is followed by a comma or a period. */
+  padding: .1em .22em;
+}
+.article pre code { background: none; padding: 0; font-size: inherit; }
+
+/* ---- foot: previous/next, then the two standing links ---- */
+.article-nav {
+  margin: 3rem auto 0; max-width: var(--col); padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+}
+.article-nav a {
+  display: block; padding: .9rem 1.1rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.02rem; font-weight: 600; color: var(--ink);
+  transition: border-color .15s ease;
+}
+.article-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.article-nav .dir {
+  display: block; margin-bottom: .3rem;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .72rem; font-weight: 500; letter-spacing: .11em;
+  text-transform: uppercase; color: var(--faint);
+}
+.article-nav .next { text-align: right; }
+/* One article at each end has only a neighbour on one side; keep the other
+   one in its column rather than letting it slide across. */
+.article-nav .next:only-child { grid-column: 2; }
+@media (max-width: 34rem) {
+  .article-nav { grid-template-columns: 1fr; }
+  .article-nav .next, .article-nav .next:only-child { text-align: left; grid-column: 1; }
+}
+
+.article-foot {
+  margin: 1.6rem auto 0; max-width: var(--col);
+  font-size: .92rem; color: var(--muted);
+}
+.article-foot a {
+  color: var(--muted); text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--muted) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.article-foot a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.article-foot .sep { margin: 0 .6rem; color: var(--line); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Socratic Rubber Duck",
+  "description": "When a coding agent’s proposal feels wrong but I can’t say why, I don’t object: I ask it to explain. In explaining, it often finds the flaw itself. Rubber-duck debugging, with Socrates asking the questions.",
+  "datePublished": "2026-12-22",
+  "author": {"@type": "Person", "name": "David Goldfarb", "url": "https://degel.com/"},
+  "publisher": {"@type": "Organization", "name": "Degel Software Ltd.", "url": "https://degel.com/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://degel.com/writing/socratic-rubber-duck/"},
+  "isPartOf": {"@type": "Blog", "name": "Essays", "@id": "https://degel.com/writing/"}
+}
+</script>
+</head>
+<body>
+
+<nav aria-label="Site">
+  <div class="nav-inner">
+    <a class="brand" href="/#top" aria-label="Degel Software home">Degel Software</a>
+    <div class="nav-links">
+      <a href="/#services">What I do</a>
+      <a href="/#waves">Track record</a>
+      <a href="/#work">Recent work</a>
+      <a href="/writing/">Essays</a>
+      <a href="/toys/">Toys</a>
+      <a href="/#about">About</a>
+      <a class="cta" href="mailto:deg@degel.com">Email David</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+
+<section>
+  <div class="wrap">
+    <header class="article-head">
+      <p class="article-back"><a href="/writing/">&larr; All essays</a></p>
+      <h1>The Socratic Rubber Duck</h1>
+      <p class="standfirst">When the agent’s plan felt wrong and I couldn’t say why, I didn’t object. I asked it to explain.</p>
+      <div class="article-meta eyebrow">
+        <time datetime="2026-12-22">22 December 2026</time>
+        <span>David Goldfarb</span>
+      </div>
+    </header>
+
+    <div class="article">
+      <p>Claude and I were working on code for one of my startup clients: a service that writes industry news reports tailored to each reader. The reports come in versions for different kinds of reader — a marketing lead, a CTO, a sales team — and each includes ideas the reader can expand into collateral — for a marketer, LinkedIn posts or checklists. Every type of reader has a list of idea types.</p>
+      <p>We were building a new layout for the reports, with a section that lists Opportunities and Risks to evaluate. We added four new risk types to marketing’s list. We needed to deploy this code before we were ready to expose it to some current customers, who would continue to receive our old report layout for the next few weeks.</p>
+      <p>We didn’t want the new story types leaking into the old reports. So Claude added a temporary filter: an idea built on any of the new risk types would appear only in the new layout.</p>
+      <p>Claude paused to ask me a question. Its message spoke of “risk ideas under another type’s name”, warned that Marketing and Sales “hide only their own risk types”, and offered three options, the first labeled “Fix the hiding now, the placement later”.</p>
+      <p>The words were cryptic — Claude clearly had an internal vocabulary that it had not fully shared with me, and it seemed to be hitting problems that I had not expected. This didn’t feel right to me. I wasn’t comfortable with what seemed like a strange retrofit being patched into the code, but I wasn’t familiar enough with the details to formulate a firm objection.</p>
+      <p>So, I pressed for more info, starting with a request to define terms:</p>
+      <blockquote>
+      <p>Whoa, back up. Explain the full history here. What does it mean to hide? Why are we hiding what? etc.</p>
+      </blockquote>
+      <p>Claude explained that the AI that writes the reports could generate an idea using a type from another reader’s list — e.g., a CEO’s “Strategic Risk”. The new “don’t show risks” filter looked only for the four new marketing risk types, so it would let such ideas sneak into pages in the old layout. Claude recommended widening the filter to catch every risk type from every reader’s list.</p>
+      <p>I wasn’t satisfied. This approach felt like something had gone wrong upstream. Why were irrelevant ideas leaking into the pipeline in the first place? I pushed again, asking for more details.</p>
+      <p>Claude walked through the whole story in eight numbered steps. Most looked fine to me, but the sixth step, which Claude called “the gap”, mentioned that the AI picks each idea’s type from “one shared list covering every reader type”. This certainly seemed wrong to me. Each kind of reader has its own list of types, so how does a CEO’s type turn up in a marketing report?</p>
+      <p>But we were starting to get somewhere. I still had the same intuition that Claude had gone wrong, but now it was limited to just one of eight steps; presumably a smaller and easier surface to debug with the agent.</p>
+      <p>I asked again:</p>
+      <blockquote>
+      <p>Explain steps 6 ("the gap") better. I don’t see how or why this crossover bleeding occurs between the lists.</p>
+      </blockquote>
+      <p>Claude opened its answer with “The cause is in two places, which disagree” and went on to explain that the instructions sent to the AI list only marketing’s types, but the form the AI fills in accepts any type from one list shared by every kind of reader. The full story went on for a few more lines, and showed me that the underlying code was clearly too complex, with a strong smell of spaghetti code.</p>
+      <p>Before I could respond, Claude had its “aha moment”:</p>
+      <blockquote>
+      <p>That suggests a better fix than the one I proposed. Rather than widening the filter, give each reader type its own answer form, listing only its own types.</p>
+      </blockquote>
+      <p>This was, of course, the obvious fix, but not one that I could have offered up front without first doing a deep dive into the code to be certain that there were not good reasons behind the earlier, seemingly terrible, decision. I had no interest in doing this kind of code spelunking. By asking Claude questions, I got it to see the problem. It was then able to propose a clean way to fix it, keeping the high-level architectural decisions that I could see and also maintaining fidelity with the detailed flow of the existing code.</p>
+      <h2>How does this generalize?</h2>
+      <p>When a proposal from the agent feels wrong and I can’t say why, I don’t object. I ask the agent to explain it — the history, the step, the consequences. Often the agent is correct: I am unfamiliar with some detail of the code that forces the decision. Other times, like above, the agent was simply wrong or missed an obvious path. In most of these cases, asking the agent to explain itself is enough for it to find and fix the problem.</p>
+      <p>This is the same approach that we use when coaching a junior developer or, I would guess, a trainee in any other profession too. The big difference is that now I’m dealing with an AI, not a human with feelings. There’s no need to be gratuitously rude, even to a machine, but this certainly gives me the luxury of being a lot briefer and less gentle in my comments and questions.</p>
+      <p>When I had this interaction now, I realized that I’ve used this technique many times before, but never really paid attention to how often it worked well. So I went back through my session transcripts to see how often it paid off. (Fittingly, Claude did the searching.) It happened frequently, and in many projects. Sometimes the question causes Claude to find a cleaner fix or adjust a fact that it thought it knew. Other times, it leads to deeper changes in entire plans.</p>
+      <p>The example above is the first kind of fix. Even had we stayed with Claude’s original plan, the cost would have just been some inefficiency and a bit of code fragility. The user-visible behavior would have been fine.</p>
+      <p>The bigger payoff is when a whole plan goes. On one personal tool I’m building to organize and search my library of thousands of saved links, hundreds of the links had gone dead, or sat behind paywalls that Claude couldn’t traverse. All we had for each was a brief note from my earlier system. Claude had built a way to write summaries for them anyway, and asked me how these summaries should be tagged.</p>
+      <p>Summaries of pages it couldn’t read? That is what stopped me. I asked:</p>
+      <blockquote>
+      <p>I don’t understand. What will Claude summarize if it can’t see the page text?</p>
+      </blockquote>
+      <p>“That’s the right question, and I should have led with it,” Claude answered. “The honest answer is: not much — and the risk is that it invents.” Most of my notes were bare labels, like “Project summary: 1958-1963 PDF, 142 pages”. A summary could only restate the note, which already sat directly above it on the page, or describe a page the model had never seen. In Claude’s words: “Anything I produced would be invention dressed in the house style.”</p>
+      <p>Claude had built the whole mechanism, and gotten as far as the question of tags, without noticing that there was nothing to summarize. (“I should have caught this before building the mode rather than after,” it said.) Yet the right answer was already in its own question. Among the options it said it had “deliberately left out”, the last was not writing the summaries at all: “if a note-only summary isn’t worth having, that’s a legitimate answer and it changes the whole plan.” It offered that as an afterthought, and asked me about tags.</p>
+      <p>We dropped the summaries. Instead, each dead link now says why it is dead — blocked by an anti-bot wall, gone for good, or drawn only in JavaScript — which Claude had measured and could state without inventing anything.</p>
+      <h2>Retracing the chain</h2>
+      <p>Asking for an explanation often sends the agent back to the source. You can see it in how the answers begin: “Let me check rather than guess.” “Before I explain, I need to check one of my earlier claims.” “Let me read the exact error handling at each of the three parse sites rather than describe it from memory.”</p>
+      <p>A proposal is the end of a chain of reasoning, and deep in a session, much of that chain is the agent’s own earlier messages. Asked to explain, it has to rebuild the chain one link at a time, and this time it looks at each link.</p>
+      <p>In the opening story, my first question went after a word. Claude coins terms as it works — a “stopgap”, “hiding”, “the usual pages” — and goes on using them as if we had agreed on them. Each one is shorthand for a piece of its own reasoning, and I can’t check reasoning hidden behind a word I don’t understand. Asking what such a word means makes the agent restate the idea in plain terms. “Hiding” turned out to mean a filter that matched a list of names, and once it was said that way, the next question was obvious: which names, from which list?</p>
+      <p>Then the question narrowed. My two broad requests got fluent explanations of what Claude already believed, and the same recommendation each time. My question about step 6 was narrow enough that a recap wouldn’t do. This time Claude didn’t go back to the source at all: it answered in seconds, naming the files involved from memory. It already had every fact it needed, and the narrow question made it set two of them side by side.</p>
+      <p>Why not just object? Had I said “I don’t like this”, Claude would have had only my dislike to go on. A question forced it to reexamine its assumptions, so it could either reach the same conclusion as me or push back effectively.</p>
+      <h2>Where it doesn’t help</h2>
+      <p>Most of the time, when I ask for an explanation, I just get the explanation, and that’s fine; I needed it. Sometimes Claude revises its plan and I still don’t follow it. Once I typed “I still don’t understand. When is this used? What is filing what where? Etc.? (in short, what are you talking about?)”.</p>
+      <p>And once, explaining led the agent to a confident wrong answer. Asked about an inconsistency in its notes, Claude concluded that a preference it had recorded for me was fabricated: it could find no trace of me ever saying it. I replied, “Actually I <em>did</em> ask.” Explaining makes the agent look again, but it doesn’t make the agent right, and some facts are in my head, not in anything it can search.</p>
+      <h2>Socrates: questioning the expert</h2>
+      <p>This pattern — asking questions even when you know, or think you know, the answer — is often called the Socratic method, and has a history thousands of years old.</p>
+      <p>Socrates spent his days questioning people who were sure they knew things. In the <em>Euthyphro</em> he questions a priest who is certain he knows what piety is; in the <em>Laches</em>, two generals who are certain they know what courage is. Socrates professed to know nothing himself — the pose we still call Socratic irony — but he knew how to test an answer. Under his cross-examination — what scholars call the <em>elenchus</em> — the expert’s confident account turned out to contradict itself.</p>
+      <p>That is very nearly my position. Claude is the expert in the room: it has read every line of the code. I know the domain, I know the high-level architecture, and I know exactly what I want the product to do. What I don’t know is the detailed flow of the code, or what the agent means by the words it made up. Even when I know the right answer, I don’t know if it will break something else, or if my firm instructions will force the AI to make a bad decision. What I can do is tell when an explanation doesn’t fit what I know. So I kept asking until Claude ran into its own contradiction, which is exactly the moment the elenchus aims for.</p>
+      <p>The difference is in how it ends. Both of those dialogues end with the experts confused and no answer found. My expert went on to write the fix.</p>
+      <h2>The duck talks back</h2>
+      <p>Programmers have a name for half of this. The concept is far older, but the term “rubber-duck debugging” comes from <em>The Pragmatic Programmer</em> (Andrew Hunt and David Thomas, 1999), and its story of a programmer who carried a little rubber duck around: explain your code to the duck, line by line, and somewhere in the explaining the bug shows itself. The duck doesn’t need to know anything. The explaining does the work.</p>
+      <p>With an agent, explaining alone isn’t always enough. In the opening story, Claude had already explained the cause of the bug twice. Earlier the same day, before it ever stopped to ask me anything, a second Claude agent reviewing its work had pointed out that every kind of reader shares one list of idea types. Claude agreed in writing, and fixed it for another kind of reader by widening that reader’s filter. Then its eight-step history said it again, in step 6, and recommended the same kind of patch. Both times the cause was written down, and both times Claude reached for the filter. A rubber duck would have listened politely to both explanations. What changed Claude’s mind was a question about the one step that didn’t fit, from someone who knew how the system should work. That is Socrates’ job, not the duck’s.</p>
+      <p>So with an agent, I am the duck, but a Socratic one. I don’t need to know the answer. I need to know the domain well enough to hear which step doesn’t fit, and then to ask about it. First I ask what any word I didn’t coin means. Then I pick the one step I can’t follow and ask the agent to explain that step. It costs a question or two, and it has saved me from more than one wrong design.</p>
+      <hr>
+      <p><em>I am exploring “Vibe Engineering”: how to combine Vibe Coding with best engineering practices. To learn more, read my other articles in <a href="/writing/">this series</a> and look at my growing set of <a href="https://github.com/deg/beads-utils" target="_blank" rel="noopener noreferrer">tools for managing small and single-developer projects with AI</a>.</em></p>
+    </div>
+
+    <nav class="article-nav" aria-label="More essays">
+      <a class="next" href="/writing/comment-that-lied/"><span class="dir">Older &rarr;</span>The Comment That Lied</a>
+    </nav>
+    <p class="article-foot"><a href="/writing/">All essays</a></p>
+  </div>
+</section>
+
+<div class="contact-compact">
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Tell me what you&rsquo;re building.</h2>
+    <p class="big-mail"><a href="mailto:deg@degel.com">deg@degel.com</a></p>
+    <div class="contact-meta">
+      <span>Israel: <a href="tel:+972547230120">+972&nbsp;54&nbsp;723&#8209;0120</a></span>
+      <span>US: <a href="tel:+17819230121">+1&nbsp;781&nbsp;923&#8209;0121</a></span>
+      <a href="https://www.linkedin.com/in/davidegoldfarb/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/deg" target="_blank" rel="me noopener noreferrer">GitHub</a>
+      <a href="https://medium.com/@DavidEGoldfarb" target="_blank" rel="me noopener noreferrer">Medium</a>
+    </div>
+  </div>
+</section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>&copy; <span id="era-span">1988&ndash;2026</span> Degel Software Ltd.</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var waves = document.querySelectorAll('.wave');
+  if (!('IntersectionObserver' in window)) {
+    waves.forEach(function (w) { w.classList.add('seen'); });
+    return;
+  }
+  var era = document.getElementById('era-span');
+  if (era) {
+    era.setAttribute('role', 'link');
+    era.setAttribute('tabindex', '0');
+    era.setAttribute('aria-label', 'Degel through the years');
+    era.title = 'Degel through the years';
+    var go = function () { window.location.href = '/history/'; };
+    era.addEventListener('click', go);
+    era.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.25 });
+  waves.forEach(function (w) { io.observe(w); });
+})();
+</script>
+</body>
+</html>
